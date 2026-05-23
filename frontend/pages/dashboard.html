@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SmartKRS</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo-mark">S</div>
+        <div class="sb-logo-text">SmartKRS</div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">MAIN</div>
+          <a href="dashboard.html" class="sb-nav-item active">
+            <i class="ti ti-home"></i> Dashboard
+          </a>
+          <a href="select-courses.html" class="sb-nav-item">
+            <i class="ti ti-wand"></i> Generate
+          </a>
+          <a href="saved-schedules.html" class="sb-nav-item">
+            <i class="ti ti-bookmark"></i> Saved schedules
+          </a>
+        </div>
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">SETTINGS</div>
+          <a href="preferences.html" class="sb-nav-item">
+            <i class="ti ti-sliders"></i> Preferensi
+          </a>
+          <a href="profile.html" class="sb-nav-item">
+            <i class="ti ti-user"></i> Profil
+          </a>
+        </div>
+      </nav>
+
+      <div class="sb-user" id="sb-user">
+        <div class="sb-avatar" id="sb-avatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sb-user-name">Loading...</div>
+          <div class="sb-user-email" id="sb-user-email">...</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- Header -->
+      <div class="dh-header">
+        <div>
+          <h1 class="dh-greeting">Halo, <em id="greeting-name">...</em> 👋</h1>
+          <div class="dh-greeting-sub">Siap susun jadwal semester depan?</div>
+        </div>
+        <a href="select-courses.html" class="btn btn-primary">
+          <i class="ti ti-wand"></i> Generate jadwal baru
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="dh-stats">
+        <div class="dh-stat">
+          <div class="dh-stat-label">
+            <i class="ti ti-bookmark"></i> JADWAL TERSIMPAN
+          </div>
+          <div class="dh-stat-num" id="stat-schedules">-</div>
+          <div class="dh-stat-meta" id="stat-schedules-meta">Loading...</div>
+        </div>
+        <div class="dh-stat">
+          <div class="dh-stat-label">
+            <i class="ti ti-calendar"></i> HARI KULIAH
+          </div>
+          <div class="dh-stat-num" id="stat-days">-</div>
+          <div class="dh-stat-meta" id="stat-days-meta">Loading...</div>
+        </div>
+        <div class="dh-stat">
+          <div class="dh-stat-label">
+            <i class="ti ti-clock"></i> JAM KULIAH
+          </div>
+          <div class="dh-stat-num" id="stat-hours">-</div>
+          <div class="dh-stat-meta" id="stat-hours-meta">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Active Schedule -->
+      <div class="dh-section-header">
+        <div class="dh-section-title">Jadwal aktif</div>
+        <a href="saved-schedules.html" class="dh-section-link">Lihat semua →</a>
+      </div>
+
+      <!-- Loading state -->
+      <div id="schedule-loading" class="dh-empty">
+        <div class="dh-empty-icon"><i class="ti ti-loader-2"></i></div>
+        <div class="dh-empty-text">Memuat jadwal...</div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="schedule-empty" class="dh-empty" style="display:none;">
+        <div class="dh-empty-icon"><i class="ti ti-calendar-off"></i></div>
+        <div class="dh-empty-text">Belum ada jadwal tersimpan</div>
+        <a href="select-courses.html" class="btn btn-primary" style="margin-top: 16px;">
+          <i class="ti ti-wand"></i> Generate jadwal pertama
+        </a>
+      </div>
+
+      <!-- Schedule card -->
+      <div id="schedule-card" class="dh-schedule-card" style="display:none;">
+        <div class="dh-schedule-top">
+          <div>
+            <div class="dh-schedule-name" id="schedule-name">-</div>
+            <div class="dh-schedule-meta" id="schedule-meta">-</div>
+          </div>
+          <span class="dh-pill">● Terbaru</span>
+        </div>
+        <div class="dh-mini-grid" id="mini-grid"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/dashboard.js"></script>
+
+</body>
+</html>

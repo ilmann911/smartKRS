@@ -1,0 +1,352 @@
+/* ============================================
+   SmartKRS — Dashboard Styles
+   ============================================ */
+
+/* ----- App Layout ----- */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+  background: white;
+  padding: 28px 18px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  margin-bottom: 32px;
+}
+
+.sb-logo-mark {
+  width: 26px;
+  height: 26px;
+  background: var(--accent);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.sb-logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.sb-nav {
+  flex: 1;
+}
+
+.sb-nav-section {
+  margin-bottom: 24px;
+}
+
+.sb-nav-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0 10px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.sb-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-bottom: 2px;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.sb-nav-item:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.sb-nav-item.active {
+  background: var(--text-primary);
+  color: white;
+  font-weight: 500;
+}
+
+.sb-nav-item i {
+  font-size: 17px;
+}
+
+/* ----- Sidebar User ----- */
+.sb-user {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sb-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.sb-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sb-user-email {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* ----- Main Content ----- */
+.main-content {
+  padding: 40px 44px;
+  background: var(--bg-surface);
+  min-height: 100vh;
+}
+
+/* ----- Header ----- */
+.dh-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+}
+
+.dh-greeting {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.dh-greeting em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.dh-greeting-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ----- Stats ----- */
+.dh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.dh-stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+}
+
+.dh-stat-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.dh-stat-num {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.dh-stat-meta {
+  font-size: 11px;
+  color: var(--success);
+}
+
+/* ----- Section Header ----- */
+.dh-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.dh-section-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dh-section-link {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ----- Empty / Loading State ----- */
+.dh-empty {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  text-align: center;
+}
+
+.dh-empty-icon {
+  font-size: 32px;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+}
+
+.dh-empty-icon .ti-loader-2 {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.dh-empty-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ----- Schedule Card ----- */
+.dh-schedule-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+}
+
+.dh-schedule-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.dh-schedule-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.dh-schedule-meta {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.dh-pill {
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ----- Mini Grid ----- */
+.dh-mini-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.mini-grid-head-row {
+  display: contents;
+}
+
+.mini-grid-h {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: 4px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mini-grid-t {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  padding: 4px;
+  text-align: right;
+}
+
+.mini-grid-e {
+  background: var(--bg-surface);
+  border-radius: 4px;
+  min-height: 28px;
+}
+
+.mini-grid-c {
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
