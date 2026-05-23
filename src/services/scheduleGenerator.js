@@ -57,6 +57,7 @@ const backtrack = (slotsByCoourse, preferences, currentSchedule, courseIndex, re
         if (!preferences.allowed_days.includes(slot.day)) continue
 
         if (timeToMinutes(slot.end_time) > timeToMinutes(preferences.latest_end_time)) continue
+        if (timeToMinutes(slot.start_time) < timeToMinutes(preferences.earliest_start_time)) continue
 
         if (hasTimeConflict(slot, currentSchedule)) continue
 

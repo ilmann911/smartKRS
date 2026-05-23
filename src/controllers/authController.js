@@ -42,8 +42,8 @@ try{
 
     )
     await pool.query(
-        'INSERT INTO user_preferences (user_id) VALUES ($1)',
-        [result.rows[0].id]
+        'INSERT INTO user_preferences (user_id,earliest_start_time) VALUES ($1,$2)',
+        [result.rows[0].id,'06:30']
     )
     res.status(201).json({
         message: 'Registrasi berhasil',

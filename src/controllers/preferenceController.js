@@ -18,7 +18,7 @@ const getPreferences = async (req, res) => {
 
 // UPDATE preferensi user
 const updatePreferences = async (req, res) => {
-    const { allowed_days, latest_end_time, max_gap_minutes } = req.body
+    const { allowed_days, latest_end_time,earliest_start_time, max_gap_minutes } = req.body
 
     // Validasi allowed days
     if (allowed_days && !Array.isArray(allowed_days)) {
@@ -39,11 +39,12 @@ const updatePreferences = async (req, res) => {
             `UPDATE user_preferences
              SET allowed_days = COALESCE($1, allowed_days),
                  latest_end_time = COALESCE($2, latest_end_time),
-                 max_gap_minutes = COALESCE($3, max_gap_minutes),
+                 earliest_start_time = COALESCE($3, earliest_start_time),
+                 max_gap_minutes = COALESCE($4, max_gap_minutes),
                  updated_at = NOW()
-             WHERE user_id = $4
+             WHERE user_id = $5
              RETURNING *`,
-            [allowed_days, latest_end_time, max_gap_minutes, req.userId]
+            [allowed_days, latest_end_time,earliest_start_time, max_gap_minutes, req.userId]
         )
 
         res.json({

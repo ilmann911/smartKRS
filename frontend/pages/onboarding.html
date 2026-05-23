@@ -49,37 +49,64 @@
     </div>
 
     <!-- Step 2: Jam Paling Sore -->
-    <div class="ob-card" id="step-2" style="display:none;">
-      <div class="ob-label">LANGKAH 2 DARI 3</div>
-      <h2 class="ob-title">Paling sore mau <em>pulang</em> jam berapa?</h2>
-      <p class="ob-sub">Kelas terakhir kamu maksimal selesai jam berapa?</p>
+<div class="ob-card" id="step-2" style="display:none;">
+  <div class="ob-label">LANGKAH 2 DARI 3</div>
+  <h2 class="ob-title">Jam kuliah <em>yang oke</em> buat kamu?</h2>
+  <p class="ob-sub">Atur jam mulai dan jam selesai paling sore.</p>
 
-      <div class="time-display">
-        <div>
-          <div class="time-label-small">PALING SORE</div>
-          <div class="time-value" id="time-display-val">18:00</div>
-        </div>
+  <!-- Jam Mulai -->
+  <div class="time-section">
+    <div class="time-section-label">PALING PAGI</div>
+    <div class="time-display">
+      <div>
+        <div class="time-label-small">MULAI DARI</div>
+        <div class="time-value" id="start-time-display">06:30</div>
       </div>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-labels">
+        <span>06:30</span>
+        <span>12:30</span>
+      </div>
+      <input
+        type="range"
+        id="start-time-slider"
+        min="0"
+        max="12"
+        value="0"
+        class="range-slider"
+      />
+    </div>
+  </div>
 
-      <div class="slider-wrap">
-        <div class="slider-labels">
-          <span>13:00</span>
-          <span>21:30</span>
-        </div>
-        <input
-          type="range"
-          id="time-slider"
-          min="0"
-          max="17"
-          value="10"
-          class="range-slider"
-        />
+  <!-- Jam Selesai -->
+  <div class="time-section">
+    <div class="time-display">
+      <div>
+        <div class="time-label-small">PALING SORE</div>
+        <div class="time-value" id="time-display-val">18:30</div>
       </div>
+    </div>
+    <div class="slider-wrap">
+      <div class="slider-labels">
+        <span>13:30</span>
+        <span>21:30</span>
+      </div>
+      <input
+        type="range"
+        id="time-slider"
+        min="0"
+        max="8"
+        value="5"
+        class="range-slider"
+      />
+    </div>
+  </div>
 
-      <div class="tip-box">
-        <i class="ti ti-bulb tip-icon"></i>
-        <div class="tip-text">Kelas di Telkom biasanya selesai jam 18:30 atau 21:30. Pilih sesuai gaya hidup kamu.</div>
-      </div>
+  <div class="tip-box">
+    <i class="ti ti-bulb tip-icon"></i>
+    <div class="tip-text">Kelas di Telkom selalu mulai dan selesai di menit ke-30. Pastiin jam mulai lebih awal dari jam selesai ya!</div>
+  </div>
 
       <div class="ob-actions">
         <button class="btn btn-ghost" onclick="goToStep(1)">

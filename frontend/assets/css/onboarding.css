@@ -275,3 +275,16 @@
   justify-content: space-between;
   align-items: center;
 }
+
+/* ----- Time Section ----- */
+.time-section {
+  margin-bottom: 20px;
+}
+
+.time-section-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  margin-bottom: 8px;
+}

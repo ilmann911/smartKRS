@@ -10,14 +10,46 @@ if (!api.isLoggedIn()) {
 // ----- State -----
 let currentStep = 1;
 let selectedDays = ['Senin', 'Selasa', 'Rabu', 'Kamis'];
-let selectedEndTime = '18:00';
 let selectedGap = 120;
 
-// ----- Time Slots (step per 60 menit dari 13:30) -----
-const timeSlots = [
+
+const startTimeSlots = [
+  '06:30','07:30','08:30','09:30',
+  '10:30','11:30','12:30'
+];
+
+const endTimeSlots = [
   '13:30','14:30','15:30','16:30',
   '17:30','18:30','19:30','20:30','21:30'
 ];
+
+let selectedStartTime = '06:30';
+let selectedEndTime = '18:30';
+
+// ----- Start Time Slider -----
+const startSlider = document.getElementById('start-time-slider');
+const startDisplay = document.getElementById('start-time-display');
+
+startSlider.addEventListener('input', () => {
+  const val = parseInt(startSlider.value);
+  selectedStartTime = startTimeSlots[val];
+  startDisplay.textContent = selectedStartTime;
+
+  const pct = (val / (startTimeSlots.length - 1)) * 100;
+  startSlider.style.setProperty('--slider-pct', `${pct}%`);
+});
+
+// ----- End Time Slider (update yang lama) -----
+const slider = document.getElementById('time-slider');
+const timeDisplay = document.getElementById('time-display-val')
+slider.addEventListener('input', () => {
+  const val = parseInt(slider.value);
+  selectedEndTime = endTimeSlots[val];
+  timeDisplay.textContent = selectedEndTime;
+
+  const pct = (val / (endTimeSlots.length - 1)) * 100;
+  slider.style.setProperty('--slider-pct', `${pct}%`);
+});
 
 // ----- Day Picker -----
 document.querySelectorAll('.day-pill').forEach(pill => {
@@ -31,20 +63,6 @@ document.querySelectorAll('.day-pill').forEach(pill => {
       selectedDays = selectedDays.filter(d => d !== day);
     }
   });
-});
-
-// ----- Time Slider -----
-const slider = document.getElementById('time-slider');
-const timeDisplay = document.getElementById('time-display-val');
-
-slider.addEventListener('input', () => {
-  const val = parseInt(slider.value);
-  selectedEndTime = timeSlots[val];
-  timeDisplay.textContent = selectedEndTime;
-
-  // Update track color
-  const pct = (val / (timeSlots.length - 1)) * 100;
-  slider.style.setProperty('--slider-pct', `${pct}%`);
 });
 
 // ----- Gap Picker -----
@@ -126,6 +144,7 @@ async function finishOnboarding() {
     await api.updatePreferences({
       allowed_days: selectedDays,
       latest_end_time: selectedEndTime + ':00', // format HH:MM:SS
+      earliest_start_time: selectedStartTime + ':00',
       max_gap_minutes: selectedGap,
     });
 
