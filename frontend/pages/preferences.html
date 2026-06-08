@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preferensi — SmartKRS</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../assets/css/preferences.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo-mark">S</div>
+        <div class="sb-logo-text">SmartKRS</div>
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">MAIN</div>
+          <a href="dashboard.html" class="sb-nav-item"><i class="ti ti-home"></i> Dashboard</a>
+          <a href="select-courses.html" class="sb-nav-item"><i class="ti ti-wand"></i> Generate</a>
+          <a href="saved-schedules.html" class="sb-nav-item"><i class="ti ti-bookmark"></i> Saved schedules</a>
+        </div>
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">SETTINGS</div>
+          <a href="preferences.html" class="sb-nav-item active"><i class="ti ti-sliders"></i> Preferensi</a>
+          <a href="profile.html" class="sb-nav-item"><i class="ti ti-user"></i> Profil</a>
+        </div>
+      </nav>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sb-user-name">...</div>
+          <div class="sb-user-email" id="sb-user-email">...</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="pf-back">
+        <a href="dashboard.html" class="auth-back">
+          <i class="ti ti-arrow-left"></i> Kembali ke Dashboard
+        </a>
+      </div>
+
+      <h1 class="pr-title"><em>Preferensi</em> jadwal</h1>
+      <p class="pr-sub">Atur kapan kamu mau kuliah. Perubahan akan dipakai di generate berikutnya.</p>
+
+      <div id="pr-alert" class="alert" style="margin-bottom: 16px;"></div>
+
+      <!-- Hari kuliah -->
+      <div class="pr-section">
+        <div class="pr-section-head">
+          <div class="pr-section-icon"><i class="ti ti-calendar"></i></div>
+          <div class="pr-section-title">Hari kuliah</div>
+        </div>
+        <div class="pr-section-desc">Pilih hari yang oke buat kamu.</div>
+        <div class="pr-days" id="pr-day-picker">
+          <div class="pr-day" data-day="Senin">Senin</div>
+          <div class="pr-day" data-day="Selasa">Selasa</div>
+          <div class="pr-day" data-day="Rabu">Rabu</div>
+          <div class="pr-day" data-day="Kamis">Kamis</div>
+          <div class="pr-day" data-day="Jumat">Jumat</div>
+          <div class="pr-day" data-day="Sabtu">Sabtu</div>
+        </div>
+      </div>
+
+      <!-- Jam mulai -->
+      <div class="pr-section">
+        <div class="pr-section-head">
+          <div class="pr-section-icon"><i class="ti ti-sun"></i></div>
+          <div class="pr-section-title">Jam mulai</div>
+        </div>
+        <div class="pr-section-desc">Kelas paling pagi mulai jam berapa?</div>
+        <div class="pr-content">
+          <div class="pr-time-row">
+            <div class="pr-time-display" id="pr-start-display">06:30</div>
+            <div class="pr-slider-wrap">
+              <div class="slider-labels"><span>06:30</span><span>12:30</span></div>
+              <input type="range" id="pr-start-slider" min="0" max="6" value="0" class="range-slider" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jam selesai -->
+      <div class="pr-section">
+        <div class="pr-section-head">
+          <div class="pr-section-icon"><i class="ti ti-clock"></i></div>
+          <div class="pr-section-title">Paling sore</div>
+        </div>
+        <div class="pr-section-desc">Kelas terakhir maksimal selesai jam berapa?</div>
+        <div class="pr-content">
+          <div class="pr-time-row">
+            <div class="pr-time-display" id="pr-end-display">18:30</div>
+            <div class="pr-slider-wrap">
+              <div class="slider-labels"><span>13:30</span><span>21:30</span></div>
+              <input type="range" id="pr-end-slider" min="0" max="8" value="5" class="range-slider" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toleransi jeda -->
+      <div class="pr-section">
+        <div class="pr-section-head">
+          <div class="pr-section-icon"><i class="ti ti-coffee"></i></div>
+          <div class="pr-section-title">Toleransi jeda</div>
+        </div>
+        <div class="pr-section-desc">Maksimal jeda antar kelas di hari yang sama.</div>
+        <div class="pr-content">
+          <div class="pr-gap-pills" id="pr-gap-picker">
+            <div class="pr-gap-pill" data-gap="0">0 Jam</div>
+            <div class="pr-gap-pill" data-gap="60">1 jam</div>
+            <div class="pr-gap-pill selected" data-gap="120">2 jam</div>
+            <div class="pr-gap-pill" data-gap="180">3 jam</div>
+            <div class="pr-gap-pill" data-gap="240">4 jam</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-footer">
+        <button class="btn btn-ghost" onclick="resetPreferences()">Reset</button>
+        <button class="btn btn-primary" onclick="savePreferences()">
+          <span id="pr-save-text">Simpan preferensi</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/preferences.js"></script>
+</body>
+</html>

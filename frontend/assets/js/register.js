@@ -98,8 +98,10 @@ form.addEventListener('submit', async (e) => {
     showAlert('Pendaftaran berhasil! Mengarahkan ke login...', 'success');
 
     // Redirect ke login setelah 1.5 detik
+    showAlert('Pendaftaran berhasil! Mengarahkan ke login...', 'success');
     setTimeout(() => {
-      window.location.href = 'login.html';
+    localStorage.clear(); // hapus token lama
+    window.location.href = 'login.html';
     }, 1500);
 
   } catch (error) {

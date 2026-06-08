@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — SmartKRS</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../assets/css/profile.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo-mark">S</div>
+        <div class="sb-logo-text">SmartKRS</div>
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">MAIN</div>
+          <a href="dashboard.html" class="sb-nav-item"><i class="ti ti-home"></i> Dashboard</a>
+          <a href="select-courses.html" class="sb-nav-item"><i class="ti ti-wand"></i> Generate</a>
+          <a href="saved-schedules.html" class="sb-nav-item"><i class="ti ti-bookmark"></i> Saved schedules</a>
+        </div>
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">SETTINGS</div>
+          <a href="preferences.html" class="sb-nav-item"><i class="ti ti-sliders"></i> Preferensi</a>
+          <a href="profile.html" class="sb-nav-item active"><i class="ti ti-user"></i> Profil</a>
+        </div>
+      </nav>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sb-user-name">...</div>
+          <div class="sb-user-email" id="sb-user-email">...</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Profile Header -->
+      <div class="prf-header">
+        <div class="prf-avatar" id="prf-avatar">?</div>
+        <div class="prf-info">
+          <div class="prf-name" id="prf-name">-</div>
+          <div class="prf-nim" id="prf-nim">-</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="dh-stats" style="margin-bottom: 24px;">
+        <div class="dh-stat">
+          <div class="dh-stat-label"><i class="ti ti-bookmark"></i> JADWAL TERSIMPAN</div>
+          <div class="dh-stat-num" id="prf-stat-schedules">-</div>
+        </div>
+        <div class="dh-stat">
+          <div class="dh-stat-label"><i class="ti ti-id-badge"></i> NIM</div>
+          <div class="dh-stat-num" style="font-size: 20px;" id="prf-stat-nim">-</div>
+        </div>
+        <div class="dh-stat">
+          <div class="dh-stat-label"><i class="ti ti-school"></i> PROGRAM STUDI</div>
+          <div class="dh-stat-num" style="font-size: 18px;">S1 Informatika</div>
+        </div>
+      </div>
+
+      <!-- Menu rows -->
+      <div class="prf-rows">
+        <div class="prf-row">
+          <div class="prf-row-left">
+            <div class="prf-row-icon"><i class="ti ti-mail"></i></div>
+            <div>
+              <div class="prf-row-title">Email kampus</div>
+              <div class="prf-row-sub" id="prf-email">-</div>
+            </div>
+          </div>
+          <i class="ti ti-chevron-right prf-row-arrow"></i>
+        </div>
+
+        <a href="preferences.html" class="prf-row">
+          <div class="prf-row-left">
+            <div class="prf-row-icon"><i class="ti ti-sliders"></i></div>
+            <div>
+              <div class="prf-row-title">Preferensi jadwal</div>
+              <div class="prf-row-sub" id="prf-prefs">-</div>
+            </div>
+          </div>
+          <i class="ti ti-chevron-right prf-row-arrow"></i>
+        </a>
+
+        <div class="prf-row prf-row-danger" onclick="logout()">
+          <div class="prf-row-left">
+            <div class="prf-row-icon"><i class="ti ti-logout"></i></div>
+            <div>
+              <div class="prf-row-title">Keluar dari akun</div>
+              <div class="prf-row-sub">Logout dari device ini</div>
+            </div>
+          </div>
+          <i class="ti ti-chevron-right prf-row-arrow"></i>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/profile.js"></script>
+</body>
+</html>

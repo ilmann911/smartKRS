@@ -1,0 +1,110 @@
+/* ============================================
+   SmartKRS — Profile Styles
+   ============================================ */
+
+.prf-header {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.prf-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.prf-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+  margin-bottom: 4px;
+}
+
+.prf-nim {
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* ----- Rows ----- */
+.prf-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prf-row {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.prf-row:hover {
+  border-color: var(--border-strong);
+  text-decoration: none;
+}
+
+.prf-row-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.prf-row-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 18px;
+}
+
+.prf-row-title {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.prf-row-sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.prf-row-arrow {
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+
+.prf-row-danger .prf-row-title { color: var(--danger-text); }
+.prf-row-danger .prf-row-icon {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}

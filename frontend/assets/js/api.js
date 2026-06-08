@@ -105,4 +105,24 @@ const api = {
   deleteSchedule: (id) => apiRequest(`/schedules/${id}`, {
     method: 'DELETE',
   }),
+  // Admin — Courses
+  addCourse: (data) => apiRequest('/courses', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  }),
+  deleteCourse: (id) => apiRequest(`/courses/${id}`, {
+    method: 'DELETE',
+  }),
+
+  // Admin — Slots
+  getSlots: (courseId) => apiRequest(`/slots/course/${courseId}`),
+  addSlot: (data) => apiRequest('/slots', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  }),
+  deleteSlot: (id) => apiRequest(`/slots/${id}`, {
+    method: 'DELETE',
+  }),
+
+  getUsers: () => apiRequest('/auth/users'),
 };

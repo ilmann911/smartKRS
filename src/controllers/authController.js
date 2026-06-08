@@ -93,7 +93,8 @@ const login = async (req,res) => {
                 id:user.id,
                 nim:user.nim,
                 name:user.name,
-                email:user.email
+                email:user.email,
+                role:user.role
             }
         })
     }catch (err){
@@ -104,4 +105,19 @@ const login = async (req,res) => {
     }
 }
 
-module.exports = {register,login}
+// GET semua user (admin only)
+const getUsers = async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT id, nim, name, email, role, created_at 
+             FROM users 
+             ORDER BY created_at DESC`
+        )
+        res.json({ users: result.rows })
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ message: 'Server error' })
+    }
+}
+
+module.exports = {register,login,getUsers}

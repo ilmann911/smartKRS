@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahasiswa — SmartKRS Admin</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="admin-layout">
+
+    <aside class="admin-sidebar">
+      <div class="ad-brand">
+        <div class="ad-brand-mark">S</div>
+        <div class="ad-brand-name">SmartKRS</div>
+      </div>
+      <div class="ad-mode-tag">ADMIN MODE</div>
+
+      <div class="ad-nav-label">MANAGE</div>
+      <a href="admin.html" class="ad-nav-item"><i class="ti ti-book"></i> Matkul & Slot</a>
+      <a href="admin-users.html" class="ad-nav-item active"><i class="ti ti-users"></i> Mahasiswa</a>
+
+      <div class="ad-nav-label" style="margin-top: 24px;">ACCOUNT</div>
+      <div class="ad-nav-item" onclick="adminLogout()"><i class="ti ti-logout"></i> Logout</div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="ad-header">
+        <div>
+          <h1 class="ad-title">Daftar <em>mahasiswa</em></h1>
+          <div class="ad-sub">Semua user yang terdaftar di SmartKRS</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="ad-stats" style="grid-template-columns: repeat(2, 1fr); max-width: 400px; margin-bottom: 24px;">
+        <div class="ad-stat">
+          <div class="ad-stat-label">TOTAL USER</div>
+          <div class="ad-stat-num" id="stat-total">-</div>
+        </div>
+        <div class="ad-stat">
+          <div class="ad-stat-label">MAHASISWA</div>
+          <div class="ad-stat-num" id="stat-mahasiswa">-</div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div style="margin-bottom: 16px;">
+        <div class="sc-search" style="max-width: 360px;">
+          <i class="ti ti-search"></i>
+          <input type="text" id="search-input" placeholder="Cari nama atau NIM..." 
+            style="width:100%; padding: 10px 14px 10px 38px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-size: 13px; font-family: inherit; outline: none;" />
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="ad-table-wrap">
+        <div id="users-loading" class="dh-empty" style="background: white;">
+          <div class="dh-empty-icon"><i class="ti ti-loader-2"></i></div>
+          <div class="dh-empty-text">Memuat data mahasiswa...</div>
+        </div>
+        <table class="ad-table" id="users-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>NIM</th>
+              <th>Nama</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Bergabung</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/admin-users.js"></script>
+</body>
+</html>

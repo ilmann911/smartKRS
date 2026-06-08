@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — SmartKRS</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="ad-brand">
+        <div class="ad-brand-mark">S</div>
+        <div class="ad-brand-name">SmartKRS</div>
+      </div>
+      <div class="ad-mode-tag">ADMIN MODE</div>
+
+      <div class="ad-nav-label">MANAGE</div>
+      <a href="admin.html" class="ad-nav-item active"><i class="ti ti-book"></i> Matkul & Slot</a>
+      <a href="admin-users.html" class="ad-nav-item"><i class="ti ti-users"></i> Mahasiswa</a>
+
+      <div class="ad-nav-label" style="margin-top: 24px;">ACCOUNT</div>
+      <div class="ad-nav-item" onclick="adminLogout()"><i class="ti ti-logout"></i> Logout</div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- Header -->
+      <div class="ad-header">
+        <div>
+          <h1 class="ad-title">Manajemen <em>matkul & slot</em></h1>
+          <div class="ad-sub">Input jadwal asli H-7 war KRS</div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-ghost" onclick="showTab('slots')">
+            <i class="ti ti-calendar-event"></i> Kelola Slot
+          </button>
+          <button class="btn btn-primary" onclick="openAddCourse()">
+            <i class="ti ti-plus"></i> Tambah Matkul
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="ad-stats">
+        <div class="ad-stat">
+          <div class="ad-stat-label">TOTAL MATKUL</div>
+          <div class="ad-stat-num" id="ad-stat-courses">-</div>
+        </div>
+        <div class="ad-stat">
+          <div class="ad-stat-label">WAJIB</div>
+          <div class="ad-stat-num" id="ad-stat-wajib">-</div>
+        </div>
+        <div class="ad-stat">
+          <div class="ad-stat-label">PILIHAN</div>
+          <div class="ad-stat-num" id="ad-stat-pilihan">-</div>
+        </div>
+        <div class="ad-stat">
+          <div class="ad-stat-label">TOTAL SLOT</div>
+          <div class="ad-stat-num" id="ad-stat-slots">-</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="ad-tabs">
+        <button class="ad-tab active" id="tab-courses" onclick="showTab('courses')">Daftar Matkul</button>
+        <button class="ad-tab" id="tab-slots" onclick="showTab('slots')">Slot Kelas</button>
+      </div>
+
+      <!-- Courses Table -->
+      <div id="panel-courses" class="ad-table-wrap">
+        <div id="courses-loading" class="dh-empty" style="background: white;">
+          <div class="dh-empty-icon"><i class="ti ti-loader-2"></i></div>
+          <div class="dh-empty-text">Memuat...</div>
+        </div>
+        <table class="ad-table" id="courses-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Nama Matkul</th>
+              <th>SKS</th>
+              <th>Tipe</th>
+              <th>Tingkat</th>
+              <th>Slot</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="courses-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Slots Panel -->
+      <div id="panel-slots" class="ad-table-wrap" style="display:none;">
+        <div class="ad-slots-header">
+          <select class="input" id="slot-course-filter" style="max-width: 300px;">
+            <option value="">Pilih matkul...</option>
+          </select>
+          <button class="btn btn-primary" onclick="openAddSlot()">
+            <i class="ti ti-plus"></i> Tambah Slot
+          </button>
+        </div>
+        <div id="slots-loading" class="dh-empty" style="background: white;">
+          <div class="dh-empty-text">Pilih matkul untuk lihat slot</div>
+        </div>
+        <table class="ad-table" id="slots-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Kelas</th>
+              <th>Hari</th>
+              <th>Jam Mulai</th>
+              <th>Jam Selesai</th>
+              <th>Ruangan</th>
+              <th>Dosen</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="slots-tbody"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Tambah Matkul -->
+  <div class="modal-overlay" id="modal-course" style="display:none;">
+    <div class="modal">
+      <div class="modal-title">Tambah Matkul</div>
+      <div class="auth-form" style="gap: 14px;">
+        <div class="field">
+          <label>Kode Matkul</label>
+          <input class="input" type="text" id="course-code" placeholder="IF2201" />
+        </div>
+        <div class="field">
+          <label>Nama Matkul</label>
+          <input class="input" type="text" id="course-name" placeholder="Basis Data" />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>SKS</label>
+            <input class="input" type="number" id="course-credits" placeholder="3" min="1" max="6" />
+          </div>
+          <div class="field">
+            <label>Tingkat Semester</label>
+            <input class="input" type="number" id="course-semester" placeholder="4" min="1" max="8" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Tipe</label>
+          <select class="input" id="course-type">
+            <option value="wajib">Wajib</option>
+            <option value="pilihan">Pilihan</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('modal-course')">Batal</button>
+        <button class="btn btn-primary" onclick="addCourse()">
+          <span id="course-save-text">Simpan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Slot -->
+  <div class="modal-overlay" id="modal-slot" style="display:none;">
+    <div class="modal">
+      <div class="modal-title">Tambah Slot Kelas</div>
+      <div class="auth-form" style="gap: 14px;">
+        <div class="field">
+          <label>Matkul</label>
+          <select class="input" id="slot-course-id"></select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Nama Kelas</label>
+            <input class="input" type="text" id="slot-class-name" placeholder="IF-BD-01" />
+          </div>
+          <div class="field">
+            <label>Ruangan</label>
+            <input class="input" type="text" id="slot-room" placeholder="GKU-101" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Hari</label>
+          <select class="input" id="slot-day">
+            <option>Senin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Kamis</option>
+            <option>Jumat</option>
+            <option>Sabtu</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Jam Mulai</label>
+            <select class="input" id="slot-start"></select>
+          </div>
+          <div class="field">
+            <label>Jam Selesai</label>
+            <select class="input" id="slot-end"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Dosen</label>
+          <input class="input" type="text" id="slot-lecturer" placeholder="Nama Dosen" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal('modal-slot')">Batal</button>
+        <button class="btn btn-primary" onclick="addSlot()">
+          <span id="slot-save-text">Simpan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved Schedules — SmartKRS</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../assets/css/saved-schedules.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo-mark">S</div>
+        <div class="sb-logo-text">SmartKRS</div>
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">MAIN</div>
+          <a href="dashboard.html" class="sb-nav-item"><i class="ti ti-home"></i> Dashboard</a>
+          <a href="select-courses.html" class="sb-nav-item"><i class="ti ti-wand"></i> Generate</a>
+          <a href="saved-schedules.html" class="sb-nav-item active"><i class="ti ti-bookmark"></i> Saved schedules</a>
+        </div>
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">SETTINGS</div>
+          <a href="preferences.html" class="sb-nav-item"><i class="ti ti-sliders"></i> Preferensi</a>
+          <a href="profile.html" class="sb-nav-item"><i class="ti ti-user"></i> Profil</a>
+        </div>
+      </nav>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sb-user-name">...</div>
+          <div class="sb-user-email" id="sb-user-email">...</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="ss-header">
+        <div>
+          <h1 class="ss-title">Jadwal <em>tersimpan</em></h1>
+          <div class="ss-sub" id="ss-sub">Memuat...</div>
+        </div>
+        <a href="select-courses.html" class="btn btn-primary">
+          <i class="ti ti-plus"></i> Generate baru
+        </a>
+      </div>
+
+      <!-- Loading -->
+      <div id="ss-loading" class="dh-empty">
+        <div class="dh-empty-icon"><i class="ti ti-loader-2"></i></div>
+        <div class="dh-empty-text">Memuat jadwal tersimpan...</div>
+      </div>
+
+      <!-- Empty -->
+      <div id="ss-empty" class="dh-empty" style="display:none;">
+        <div class="dh-empty-icon"><i class="ti ti-bookmark-off"></i></div>
+        <div class="dh-empty-text">Belum ada jadwal tersimpan</div>
+        <a href="select-courses.html" class="btn btn-primary" style="margin-top:16px;">
+          <i class="ti ti-wand"></i> Generate jadwal pertama
+        </a>
+      </div>
+
+      <!-- Grid -->
+      <div class="ss-grid" id="ss-grid" style="display:none;"></div>
+    </main>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-modal" style="display:none;">
+    <div class="modal modal-large">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="detail-title">Jadwal</div>
+          <div class="modal-sub" id="detail-meta">-</div>
+        </div>
+        <button class="btn btn-ghost" onclick="closeDetail()">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+      <div class="detail-grid" id="detail-grid"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="delete-btn" onclick="deleteSchedule()">
+          <i class="ti ti-trash"></i> Hapus
+        </button>
+        <button class="btn btn-ghost" onclick="closeDetail()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/saved-schedules.js"></script>
+</body>
+</html>

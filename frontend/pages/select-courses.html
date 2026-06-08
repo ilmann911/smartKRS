@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Matkul — SmartKRS</title>
+  <link rel="stylesheet" href="../assets/css/global.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+  <link rel="stylesheet" href="../assets/css/select-courses.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo-mark">S</div>
+        <div class="sb-logo-text">SmartKRS</div>
+      </div>
+      <nav class="sb-nav">
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">MAIN</div>
+          <a href="dashboard.html" class="sb-nav-item">
+            <i class="ti ti-home"></i> Dashboard
+          </a>
+          <a href="select-courses.html" class="sb-nav-item active">
+            <i class="ti ti-wand"></i> Generate
+          </a>
+          <a href="saved-schedules.html" class="sb-nav-item">
+            <i class="ti ti-bookmark"></i> Saved schedules
+          </a>
+        </div>
+        <div class="sb-nav-section">
+          <div class="sb-nav-label">SETTINGS</div>
+          <a href="preferences.html" class="sb-nav-item">
+            <i class="ti ti-sliders"></i> Preferensi
+          </a>
+          <a href="profile.html" class="sb-nav-item">
+            <i class="ti ti-user"></i> Profil
+          </a>
+        </div>
+      </nav>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-user-name" id="sb-user-name">...</div>
+          <div class="sb-user-email" id="sb-user-email">...</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <div class="sc-header-row">
+        <div>
+          <div class="sc-eyebrow">LANGKAH 1 DARI 2</div>
+          <h1 class="sc-title">Pilih matkul <em>yang mau diambil</em></h1>
+          <div class="sc-sub">Centang minimal 1 matkul untuk mulai generate jadwal.</div>
+        </div>
+        <div class="sc-progress">
+          <div class="sc-progress-row">
+            <div class="sc-progress-label">TOTAL SKS</div>
+            <div class="sc-progress-num">
+              <span id="sks-count">0</span>
+              <span class="max"> / 24</span>
+            </div>
+          </div>
+          <div class="sc-progress-bar">
+            <div class="sc-progress-fill" id="sks-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter row -->
+      <div class="sc-filter-row">
+        <div class="sc-search">
+          <i class="ti ti-search"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari nama atau kode matkul..."
+          />
+        </div>
+        <button class="chip active" data-filter="all" onclick="setFilter('all')">Semua</button>
+        <button class="chip" data-filter="wajib" onclick="setFilter('wajib')">Wajib</button>
+        <button class="chip" data-filter="pilihan" onclick="setFilter('pilihan')">Pilihan</button>
+      </div>
+
+      <!-- Loading -->
+      <div id="courses-loading" class="dh-empty">
+        <div class="dh-empty-icon"><i class="ti ti-loader-2"></i></div>
+        <div class="dh-empty-text">Memuat daftar matkul...</div>
+      </div>
+
+      <!-- Course list -->
+      <div id="courses-container" style="display:none;">
+        <div class="sc-section-label" id="label-wajib">MATKUL WAJIB</div>
+        <div class="sc-course-list" id="list-wajib"></div>
+
+        <div class="sc-section-label" id="label-pilihan" style="margin-top: 24px;">MATKUL PILIHAN TINGKAT ATAS</div>
+        <div class="sc-course-list" id="list-pilihan"></div>
+      </div>
+
+      <!-- Footer -->
+      <div class="sc-footer">
+        <a href="dashboard.html" class="btn btn-ghost">
+          <i class="ti ti-arrow-left"></i> Kembali
+        </a>
+        <button class="btn btn-primary" id="generate-btn" onclick="generateSchedule()" disabled>
+          <span id="generate-text">Pilih matkul dulu</span>
+          <i class="ti ti-wand"></i>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/select-courses.js"></script>
+
+</body>
+</html>
