@@ -48,7 +48,13 @@ async function apiRequest(endpoint, options = {}) {
 
     // Kalo response gak OK (4xx/5xx), throw error
     if (!response.ok) {
-      throw new Error(data.message || `HTTP ${response.status}`);
+      if (response.status === 401 || response.status === 403) {
+        removeToken();
+        localStorage.removeItem('smartkrs_user');
+        window.location.href = 'login.html';
+        return;
+      }
+        throw new Error(data.message || `HTTP ${response.status}`);
     }
 
     return data;
