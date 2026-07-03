@@ -40,12 +40,12 @@ togglePassword.addEventListener('click', () => {
   eyeIcon.className = isPassword ? 'ti ti-eye-off' : 'ti ti-eye';
 });
 
-// ----- Toggle Remember Me -----
-let isRemembered = false;
-rememberCheck.addEventListener('click', () => {
-  isRemembered = !isRemembered;
-  rememberCheck.classList.toggle('checked', isRemembered);
-});
+// // ----- Toggle Remember Me -----
+// let isRemembered = false;
+// rememberCheck.addEventListener('click', () => {
+//   isRemembered = !isRemembered;
+//   rememberCheck.classList.toggle('checked', isRemembered);
+// });
 
 // ----- Form Submit -----
 form.addEventListener('submit', async (e) => {
@@ -60,7 +60,6 @@ form.addEventListener('submit', async (e) => {
   // Loading state
   submitBtn.disabled = true;
   submitText.textContent = 'Masuk...';
-
   try {
     // Hit backend: POST /api/auth/login
     const result = await api.login(formData);
@@ -76,11 +75,32 @@ form.addEventListener('submit', async (e) => {
       role: result.user.role,
     }));
 
+    // Cek preferensi dari database untuk menentukan status onboarding
+    let onboardingDone = false;
+    if (result.user.role !== 'admin') {
+      try {
+        const prefsData = await api.getPreferences();
+        const prefs = prefsData.preferences || prefsData;
+        
+        // Jika allowed_days di database sudah ada isinya, tandai sebagai sudah onboarding
+        if (prefs && prefs.allowed_days && prefs.allowed_days.length > 0) {
+          onboardingDone = true;
+          localStorage.setItem('smartkrs_onboarding_done', 'true');
+        }
+      } catch (err) {
+        console.error('Gagal mengambil preferensi dari database:', err);
+      }
+    }
+
     // Redirect berdasarkan role
     if (result.user.role === 'admin') {
       window.location.href = 'admin.html';
     } else {
-      window.location.href = 'dashboard.html';
+      if (!onboardingDone) {
+        window.location.href = 'onboarding.html'; // Ke onboarding jika allowed_days kosong
+      } else {
+        window.location.href = 'dashboard.html'; // Langsung ke dashboard jika sudah ada preferensi
+      }
     }
 
   } catch (error) {

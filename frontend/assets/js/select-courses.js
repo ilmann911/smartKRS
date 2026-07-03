@@ -77,7 +77,7 @@ function renderCourseItem(course) {
       <div class="course-check">${isSelected ? '<i class="ti ti-check"></i>' : ''}</div>
       <div class="course-info">
         <div class="course-name">${course.name}</div>
-        <div class="course-code">${course.code}${course.semester_level ? ` · Tingkat ${course.semester_level}` : ''}</div>
+        <div class="course-code">${course.code}${course.semester_level ? ` · Semester ${course.semester_level}` : ''}</div>
       </div>
       <div class="course-meta">
         <span class="pill ${course.type === 'pilihan' ? 'pill-pilihan' : ''}">${course.type}</span>

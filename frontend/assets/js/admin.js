@@ -232,7 +232,8 @@ async function addSlot() {
 
 // ----- Delete Course -----
 async function deleteCourse(courseId) {
-  if (!confirm('Hapus matkul ini? Semua slot-nya ikut terhapus.')) return;
+  const yakin = await customConfirm('Hapus Mata Kuliah', 'Apakah Anda yakin ingin menghapus mata kuliah ini? Semua slot kelas di dalamnya akan ikut terhapus.', true);
+  if (!yakin) return;
   try {
     await api.deleteCourse(courseId);
     await loadData();
@@ -243,7 +244,8 @@ async function deleteCourse(courseId) {
 
 // ----- Delete Slot -----
 async function deleteSlot(slotId) {
-  if (!confirm('Hapus slot ini?')) return;
+  const yakin = await customConfirm('Hapus Slot Kelas', 'Apakah Anda yakin ingin menghapus slot kelas ini?', true);
+  if (!yakin) return;
   try {
     await api.deleteSlot(slotId);
     const courseId = document.getElementById('slot-course-filter').value;

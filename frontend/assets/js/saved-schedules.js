@@ -172,7 +172,8 @@ function renderDetailGrid(slots) {
 // ----- Delete Schedule -----
 async function deleteSchedule() {
   if (!activeScheduleId) return;
-  if (!confirm('Hapus jadwal ini?')) return;
+  const yakin = await customConfirm('Hapus Jadwal', 'Apakah Anda yakin ingin menghapus draf jadwal kuliah ini?', true);
+  if (!yakin) return;
 
   try {
     await api.deleteSchedule(activeScheduleId);

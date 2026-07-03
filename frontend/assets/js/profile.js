@@ -45,8 +45,9 @@ async function loadStats() {
 }
 
 // ----- Logout -----
-function logout() {
-  if (!confirm('Yakin mau keluar?')) return;
+async function logout() {
+  const yakin = await customConfirm('Konfirmasi Keluar', 'Apakah Anda yakin ingin logout dari akun SmartKRS?', true);
+  if (!yakin) return;
   localStorage.clear();
   window.location.href = 'login.html';
 }

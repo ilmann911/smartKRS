@@ -130,8 +130,9 @@ async function savePreferences() {
 }
 
 // ----- Reset -----
-function resetPreferences() {
-  if (!confirm('Reset preferensi ke default?')) return;
+async function resetPreferences() { 
+  const yakin = await customConfirm('Reset Preferensi', 'Apakah Anda yakin ingin meriset preferensi kembali ke pengaturan awal?');
+  if (!yakin) return;
   selectedDays = ['Senin', 'Selasa', 'Rabu', 'Kamis'];
   selectedStartTime = '06:30';
   selectedEndTime = '18:30';
